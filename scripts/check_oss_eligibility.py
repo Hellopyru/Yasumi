@@ -206,17 +206,29 @@ def check_remote_claude_oss(
             f"https://api.github.com/users/{urllib.parse.quote(user)}/events/public?per_page=30",
             token,
         )
+        cutoff_90d = now - dt.timedelta(days=90)
+        recent_events = 0
         if isinstance(events, list):
-            cutoff_90d = now - dt.timedelta(days=90)
-            recent = [
-                e for e in events
+            recent_events = sum(
+                1 for e in events
                 if "created_at" in e
                 and dt.datetime.fromisoformat(e["created_at"].replace("Z", "+00:00")) >= cutoff_90d
-            ]
+            )
+        recent_commits = 0
+        if repo:
+            since_90d = cutoff_90d.strftime("%Y-%m-%dT%H:%M:%SZ")
+            cdata, _ = _http_json(
+                f"https://api.github.com/repos/{repo}/commits?since={since_90d}&per_page=10",
+                token,
+            )
+            if isinstance(cdata, list):
+                recent_commits = len(cdata)
+        if isinstance(events, list) or recent_commits > 0:
+            has_recent = (recent_events > 0) or (recent_commits > 0)
             rows.append((
                 "Baseline: Public GitHub activity in last 90 days",
-                "PASS" if recent else "FAIL",
-                f"{len(recent)} public events in last 90 days",
+                "PASS" if has_recent else "FAIL",
+                f"{recent_events} public events, {recent_commits} recent commits on {repo or 'repo'} in last 90 days",
             ))
         else:
             rows.append(("Baseline: Public GitHub activity in last 90 days", "WARN", f"Could not query events: {eerr}"))
