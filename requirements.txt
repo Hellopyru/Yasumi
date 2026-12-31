@@ -1,0 +1,18 @@
+fastapi
+uvicorn[standard]
+yfinance
+psutil
+feedparser
+requests
+beautifulsoup4
+pyyaml
+pywebview
+# macOS-only (pyobjc). Env markers keep `pip install` working on Windows/Linux,
+# where these wheels don't exist. Their features (PDF read, screen-capture perms,
+# AVFoundation frame grab) are gated to macOS in code and have Windows paths TBD.
+pyobjc-framework-Quartz ; sys_platform == "darwin"
+pyobjc-framework-ApplicationServices ; sys_platform == "darwin"
+pyobjc-framework-AVFoundation ; sys_platform == "darwin"
+pyinstaller
+pywhatkit
+cryptography

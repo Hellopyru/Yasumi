@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yasumi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Oswald:wght@400;500;600;700&family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/styles.css">
+<!-- React & Babel for JSX Visuals -->
+<script src="/static/react.development.js"></script>
+<script src="/static/react-dom.development.js"></script>
+<script src="/static/babel.min.js"></script>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div class="monogram" title="Yasumi">
+        <div style="font-family: 'Orbitron', monospace; font-size: 24px; font-weight: 800; color: var(--accent); display: flex; align-items: center; justify-content: center; width: 100%; height: 100%;">:)</div>
+    </div>
+    <nav class="nav">
+      <button class="nav-item active" data-view="home" title="Home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      </button>
+      <button class="nav-item" data-view="trade" title="Trade">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+      </button>
+      <button class="nav-item" data-view="events" title="Events">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </button>
+      <button class="nav-item" data-view="history" title="History">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </button>
+      <button class="nav-item" data-view="config" title="Config">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+      </button>
+    </nav>
+    <div class="sidebar-spacer"></div>
+    <div class="sidebar-copyright">Copyright © 2026 NASH Inc. All Rights Reserved.</div>
+  </aside>
+
+  <!-- ================= TOP BAR ================= -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <span id="view-name" class="micro-label">HOME</span>
+      <span class="assistant-name">YASUMI</span>
+    </div>
+    <div class="topbar-right">
+      <div class="readouts">
+        <div class="readout"><span class="micro-label">CPU</span><span id="stat-cpu" class="mono">--</span><span class="mini-bar"><i id="bar-cpu"></i></span></div>
+        <div class="readout"><span class="micro-label">GPU</span><span id="stat-gpu" class="mono">--</span><span class="mini-bar"><i id="bar-gpu"></i></span></div>
+        <div class="readout"><span class="micro-label">MEM</span><span id="stat-mem" class="mono">--</span><span class="mini-bar"><i id="bar-mem"></i></span></div>
+        <div class="readout"><span class="micro-label">NET</span><span id="stat-net" class="mono">--</span><span class="mini-bar"><i id="bar-net"></i></span></div>
+      </div>
+      <div class="engine" title="Engine status">
+        <span id="engine-dot" class="dot"></span>
+        <span id="engine-model" class="mono engine-model">—</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MAIN ================= -->
+  <main class="main">
+
+    <!-- HOME -->
+    <section id="view-home" class="view active">
+      <div id="chat-empty">
+        <div class="wordmark">YASUMI</div>
+      </div>
+      <div id="chat-messages"></div>
+      <button id="scroll-update-btn" class="retro-update-btn hidden">UPDATE</button>
+      <div class="chat-inputbar">
+        <div id="neural-suggestion-pill" class="neural-suggestion-pill hidden">
+          <span class="micro-label">SUGGESTED</span>
+          <span id="neural-suggestion-text" class="suggestion-text"></span>
+        </div>
+        <div class="input-wrap">
+          <button id="chat-new" class="input-btn" title="Start a new conversation">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <div class="input-ghost-wrap">
+            <div id="ghost-text" aria-hidden="true"><span id="ghost-typed"></span><span id="ghost-suggest"></span></div>
+            <textarea id="chat-input" rows="1" placeholder="Message Yasumi…" autocomplete="off" spellcheck="false"></textarea>
+          </div>
+          <button id="chat-send" class="input-btn" title="Send">
+            <svg id="send-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+            <svg id="stop-icon" class="hidden" viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRADE -->
+    <section id="view-trade" class="view">
+      <div class="view-inner trade-wide">
+        <div class="ticker-tape">
+          <div id="ticker-track" class="ticker-track"></div>
+        </div>
+        <div class="trade-searchbar">
+          <div class="trade-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+            <input id="trade-symbol" placeholder="Search a symbol — AAPL, ^DJI, BTC-USD…" maxlength="16" autocomplete="off" spellcheck="false">
+          </div>
+          <button id="trade-analyze" class="btn accent">SEARCH</button>
+        </div>
+        <div id="trade-status" class="status-line"></div>
+
+        <div id="trade-result" class="hidden">
+          <div class="trade-layout">
+            <div class="trade-main">
+              <!-- quote header -->
+              <div class="q-exchange" id="q-exchange"></div>
+              <div class="q-name-row">
+                <span id="q-name" class="q-name"></span>
+                <span id="q-star" class="q-star" title="Watchlist">☆</span>
+              </div>
+              <div class="q-price-row">
+                <span id="q-price" class="q-price"></span>
+                <span id="q-change" class="q-change"></span>
+              </div>
+              <div class="q-asof" id="q-asof"></div>
+
+              <!-- range tabs -->
+              <div class="range-tabs" id="range-tabs">
+                <button class="range-tab active" data-range="1D">1D</button>
+                <button class="range-tab" data-range="5D">5D</button>
+                <button class="range-tab" data-range="1M">1M</button>
+                <button class="range-tab" data-range="6M">6M</button>
+                <button class="range-tab" data-range="YTD">YTD</button>
+                <button class="range-tab" data-range="1Y">1Y</button>
+                <button class="range-tab" data-range="5Y">5Y</button>
+                <button class="range-tab" data-range="ALL">All</button>
+              </div>
+
+              <!-- chart -->
+              <div class="chart-frame">
+                <div id="chart-loading" class="chart-loading hidden">Loading…</div>
+                <canvas id="trade-chart"></canvas>
+              </div>
+
+              <!-- stats grid -->
+              <div class="stats-grid" id="stats-grid"></div>
+
+              <!-- Yasumi signal -->
+              <div class="card signal-card">
+                <div class="signal-head">
+                  <div class="micro-label card-title">Yasumi signal</div>
+                  <span id="ta-signal" class="signal-pill flat">NEUTRAL</span>
+                </div>
+                <div class="signal-meter-row">
+                  <span id="ta-score" class="micro-label"></span>
+                  <div class="conf-meter"><i id="ta-conf-fill"></i></div>
+                  <span id="ta-conf-label" class="micro-label"></span>
+                </div>
+                <ul id="ta-reasons" class="reasons"></ul>
+                <div id="ta-indicators" class="ind-grid"></div>
+                <div class="disclaimer">Statistical read of past prices — not investment advice.</div>
+              </div>
+            </div>
+
+            <aside class="trade-side">
+              <div class="side-card">
+                <div class="side-title">Prediction Market</div>
+                <div class="side-desc" style="font-size:0.85em; color:var(--tx-3); margin-bottom:12px;">Run advanced AI predictions on market data.</div>
+                <button id="btn-run-prediction" class="btn accent" style="width:100%;">RUN PREDICTION</button>
+              </div>
+              <div class="side-card">
+                <div class="side-title">Trending tickers</div>
+                <div id="trending-list" class="trending-list"></div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVENTS -->
+    <section id="view-events" class="view">
+      <div class="view-inner">
+        <div class="events-head">
+          <div id="news-filters" class="filters"></div>
+          <button id="news-refresh" class="btn ghost">REFRESH</button>
+        </div>
+        <div id="news-errors" class="warn-line"></div>
+        <div id="news-status" class="status-line"></div>
+        <div id="news-grid" class="news-grid"></div>
+      </div>
+    </section>
+
+    <!-- HISTORY -->
+    <section id="view-history" class="view">
+      <div class="view-inner">
+        <div class="history-head">
+          <div class="micro-label">Conversations</div>
+          <button id="history-clear" class="btn danger-ghost">Clear all</button>
+        </div>
+        <div id="history-status" class="status-line"></div>
+        <div id="history-list" class="history-list"></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+</div>
+
+<!-- ================= PROMPT GUIDE MODAL ================= -->
+<div id="onboarding-modal" style="display: none; position: fixed; inset: 0; z-index: 9999; background: #F5D154; overflow-y: auto; overflow-x: hidden;">
+  <div class="poster-container">
+    
+    <svg class="poster-star poster-star-tr" viewBox="0 0 100 100" fill="#EE2A7B" xmlns="http://www.w3.org/2000/svg">
+      <path d="M50 0 L58 36 L98 22 L70 50 L98 78 L58 64 L50 100 L42 64 L2 78 L30 50 L2 22 L42 36 Z" />
+    </svg>
+    <svg class="poster-star poster-star-bl" viewBox="0 0 100 100" fill="#EE2A7B" xmlns="http://www.w3.org/2000/svg">
+      <path d="M50 0 L58 36 L98 22 L70 50 L98 78 L58 64 L50 100 L42 64 L2 78 L30 50 L2 22 L42 36 Z" />
+    </svg>
+
+    <div class="poster-title">
+      <div class="poster-welcome">Welcome</div>
+      <div class="poster-to">to YASUMI</div>
+    </div>
+
+    <div class="poster-body-container">
+      <div class="poster-text-block">
+        YASUMI IS THE<br>
+        ULTIMATE ON<br>
+        DEVICE AI,<br>
+        OFFERING CLOUD<br>
+        LEVEL<br>
+        INTELLIGENCE ON<br>
+        YOUR LOCAL<br>
+        HARDWARE WITH<br>
+        ZERO LATENCY
+      </div>
+      
+      <div class="poster-image-block">
+        <svg viewBox="90 10 210 225" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="max-width: 500px; display: block; overflow: visible;">
+          <!-- Tamagotchi Base Group -->
+          <g transform="translate(100, 20)">
+            <!-- Shadow on bottom left -->
+            <path d="M 12 180 C -20 120 -10 40 40 10 C -10 60 -10 140 12 180 Z" fill="#111" />
+            
+            <!-- Top loop -->
+            <path d="M 85 20 C 85 -5 115 -5 115 20" fill="#00C7B7" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="100" cy="15" r="5" fill="#111"/>
+
+            <!-- Main Body -->
+            <circle cx="100" cy="120" r="95" fill="#00C7B7" stroke="#111" stroke-width="8"/>
+            
+            <!-- Side seam lines -->
+            <path d="M 8 100 C 35 90 45 110 45 130" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/>
+            <path d="M 192 100 C 165 90 155 110 155 130" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/>
+            
+            <!-- White Highlight on body -->
+            <path d="M 25 80 C 40 40 70 30 100 30" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+
+            <!-- Screen Background/Bezel (Yellow) -->
+            <path d="M 40 110 C 40 60 160 60 160 110 C 160 170 40 170 40 110 Z" fill="#F5D154" stroke="#111" stroke-width="6"/>
+            
+            <!-- Pink Screen -->
+            <rect x="65" y="70" width="70" height="60" rx="8" fill="#F90F74" stroke="#111" stroke-width="6"/>
+
+            <!-- Screen Highlight -->
+            <path d="M 72 80 C 85 75 95 75 105 80" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+
+            <!-- White Pixels Face (Smiley) -->
+            <rect x="80" y="90" width="6" height="6" fill="#fff"/>
+            <rect x="114" y="90" width="6" height="6" fill="#fff"/>
+            <rect x="80" y="105" width="6" height="6" fill="#fff"/>
+            <rect x="114" y="105" width="6" height="6" fill="#fff"/>
+            <rect x="80" y="111" width="40" height="6" fill="#fff"/>
+            
+            <!-- 3 Yellow Buttons -->
+            <circle cx="75" cy="145" r="9" fill="#F5D154" stroke="#111" stroke-width="4"/>
+            <circle cx="100" cy="150" r="9" fill="#F5D154" stroke="#111" stroke-width="4"/>
+            <circle cx="125" cy="145" r="9" fill="#F5D154" stroke="#111" stroke-width="4"/>
+            
+            <!-- Added black shadows around the edges to match hand-drawn feel -->
+            <path d="M 85 210 C 100 215 130 205 150 190 C 120 205 90 205 75 195 Z" fill="#111"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+    
+    <div class="poster-footer">
+      <div class="poster-brand">A NASH INC<br>PRODUCT</div>
+    </div>
+
+    <button id="ob-agree-btn" class="poster-get-started">GET STARTED!</button>
+  </div>
+</div>
+
+<!-- ================= CAUTION MODAL ================= -->
+<div id="caution-modal" style="display: none; position: fixed; inset: 0; z-index: 10000; background: rgba(0,0,0,0.8); align-items: center; justify-content: center;">
+  <div class="caution-dialog">
+    <div class="caution-header">Caution!</div>
+    <div class="caution-body">
+      <p>This AI requires strict human oversight. It is not infallible. You assume unconditional liability for its actions, and negligent use will be held directly against you.</p>
+      <div class="caution-btn-wrapper">
+        <button id="caution-agree-btn">Agree and Continue</button>
+      </div>
+      <div class="caution-footer">Copyright &copy; 2026 NASH Inc. All Rights Reserved.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= SETTINGS MODAL ================= -->
+<div id="settings-modal">
+  <div class="sm-backdrop"></div>
+  <div class="sm-dialog" role="dialog" aria-modal="true" aria-label="Settings">
+    <button id="sm-close" title="Close settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+
+    <aside class="sm-side">
+      <div class="sm-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+        <input id="sm-search" placeholder="Search" autocomplete="off" spellcheck="false">
+      </div>
+
+      <div class="sm-group">
+        <div class="sm-group-label">Settings</div>
+        <button class="sm-item active" data-panel="general" data-keys="assistant name identity">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          General
+        </button>
+        <button class="sm-item" data-panel="engine" data-keys="model temperature context core qwen inference">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+          Engine
+        </button>
+        <button class="sm-item" data-panel="capabilities" data-keys="computer control web access shell learning tools permissions">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Capabilities
+        </button>
+      </div>
+
+      <div class="sm-group">
+        <div class="sm-group-label">Intelligence</div>
+        <button class="sm-item" data-panel="neural" data-keys="neural predict typing autocomplete learn plan deliberate power engine">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4c2 0 4 2 4 4a4 4 0 0 1-2 3.5c.6.7 1 1.6 1 2.5a4 4 0 0 1-4 4c-.5 1.2-1.6 2-3 2s-2.5-.8-3-2a4 4 0 0 1-4-4c0-.9.4-1.8 1-2.5A4 4 0 0 1 4 10c0-2 2-4 4-4a4 4 0 0 1 4-4z"/><path d="M12 6v12"/><path d="M8 10h8"/></svg>
+          Neural
+        </button>
+        <button class="sm-item" data-panel="memory" data-keys="learned facts remember forget embeddings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          Memory
+        </button>
+        <button class="sm-item" data-panel="data" data-keys="history sessions conversations clear delete">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          Data
+        </button>
+      </div>
+
+      <div class="sm-group">
+        <div class="sm-group-label">System</div>
+        <button class="sm-item" data-panel="deps" data-keys="homebrew core doctor models health dependencies brew">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Dependencies
+        </button>
+        <button class="sm-item" data-panel="permissions" data-keys="accessibility screen recording automation full disk access macos privacy tcc grant">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Permissions
+        </button>
+        <button class="sm-item" data-panel="about" data-keys="version status engine core edit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          About
+        </button>
+      </div>
+    </aside>
+
+    <div class="sm-content">
+      <div id="cfg-status" class="status-line"></div>
+
+      <!-- GENERAL -->
+      <div class="sm-panel active" data-panel="general">
+        <h2>General</h2>
+        <div class="set-row">
+          <div class="set-info">
+            <div class="set-title">Assistant name</div>
+            <div class="set-desc">What your assistant calls itself across the HUD.</div>
+          </div>
+          <input type="text" id="cfg-name" class="set-input" maxlength="24" autocomplete="off" spellcheck="false">
+        </div>
+
+        <div class="set-row">
+          <div class="set-info">
+            <div class="set-title">System readouts</div>
+            <div class="set-desc">Show live CPU / GPU / MEM / NET meters in the top bar.</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="ui-show_stats"><span class="slider"></span></label>
+        </div>
+        <div class="set-row">
+          <div class="set-info">
+            <div class="set-title">Appearance</div>
+            <div class="set-desc">Toggle the Darker Lite color scheme.</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="ui-darker_lite"><span class="slider"></span></label>
+        </div>
+      </div>
+
+      <!-- ENGINE -->
+      <div class="sm-panel" data-panel="engine">
+        <h2>Engine</h2>
+        <div class="set-row">
+          <div class="set-info">
+            <div class="set-title">Device Profile</div>
+            <div class="set-desc">Light (Battery Saver) · Performance (Apple Silicon P-Cores) · Corsa (Max Power)</div>
+          </div>
+          <div class="seg" id="cfg-device-profile">
+            <button type="button" data-val="light">Light</button>
+            <button type="button" data-val="performance">Performance</button>
+            <button type="button" data-val="corsa">Corsa</button>
+          </div>
+        </div>
+        <div class="set-row">
+          <div class="set-info">
+            <div class="set-title">Model</div>
+            <div class="set-desc">Any Yasumi Core chat model with tool support. Applies to new replies immediately.</div>
+          </div>
+          <select id="cfg-model" class="set-input"></select>
+        </div>
+        <div class="set-row">
+          <div class="set-info">
+            <div class="set-title">Temperature</div>
+            <div class="set-desc">Lower is precise and literal; higher is looser and more creative.</div>
+          </div>
+          <div class="range-wrap">
+            <input type="range" id="cfg-temp" min="0" max="1.5" step="0.05" value="0.6">
+            <span id="cfg-temp-value" class="mono">0.60</span>
+          </div>
+        </div>
+        <div class="set-row">
+          <div class="set-info">
+            <div class="set-title">Max context messages</div>
+            <div class="set-desc">How much recent conversation Yasumi re-reads before replying.</div>
+          </div>
+          <input type="number" id="cfg-maxctx" class="set-input num" min="1" max="200" step="1" value="24">
+        </div>
+        <div class="set-row">
+          <div class="set-info">
+            <div class="set-title">Max tool rounds</div>
+            <div class="set-desc">How many tool-use cycles are allowed within a single reply.</div>
+          </div>
+          <input type="number" id="cfg-maxrounds" class="set-input num" min="1" max="10" step="1" value="4">
+        </div>
+      </div>
+
+      <!-- CAPABILITIES -->
+      <div class="sm-panel" data-panel="capabilities">
+        <h2>Capabilities</h2>
+        <div class="set-row">
+          <div class="set-info">
+            <div class="set-title">Computer control</div>
+            <div class="set-desc">Let Yasumi open apps, set volume, control media, and take screenshots.</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="cap-computer_control"><span class="slider"></span></label>
+        </div>
+        <div class="set-row">
+          <div class="set-info">
+            <div class="set-title">Web access</div>
+            <div class="set-desc">Let Yasumi search the web and read pages when research would help.</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="cap-web_access"><span class="slider"></span></label>
+        </div>
+        <div class="set-row">
+          <div class="set-info">
+            <div class="set-title">Learning</div>
+            <div class="set-desc">Extract and remember durable facts about you from conversations.</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="cap-learning"><span class="slider"></span></label>
+        </div>
+        <div class="set-row warn">
+          <div class="set-info">
+            <div class="set-title">Shell commands <span class="adv">ADVANCED</span></div>
+            <div class="set-desc">Raw shell access for the AI — enable only if you trust every prompt.</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="cap-shell_commands"><span class="slider"></span></label>
+        </div>
+      </div>
+
+      <!-- NEURAL -->
+      <div class="sm-panel" data-panel="neural">
+        <h2>Neural</h2>
+        <p class="sm-sub">The engine that learns your phrasing from every message,
+          predicts what you're typing, and silently plans complex requests
+          before acting on them.</p>
+        <div class="set-row">
+          <div class="set-info">
+            <div class="set-title">Power</div>
+            <div class="set-desc">Off — nothing runs · Low — finishes the word you're
+              typing · Balanced — full prediction, plans clearly multi-step requests ·
+              Max — longest predictions, plans anything non-trivial.</div>
+          </div>
+          <div class="seg" id="neural-power">
+            <button type="button" data-val="off">Off</button>
+            <button type="button" data-val="low">Low</button>
+            <button type="button" data-val="balanced">Balanced</button>
+            <button type="button" data-val="max">Max</button>
+          </div>
+        </div>
+        <div class="set-row">
+          <div class="set-info">
+            <div class="set-title">Predict while typing</div>
+            <div class="set-desc">Shows the likely rest of your sentence in dim text —
+              press Tab to accept it.</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="neural-predict"><span class="slider"></span></label>
+        </div>
+        <div class="set-row">
+          <div class="set-info">
+            <div class="set-title">Suggestions</div>
+            <div class="set-desc">Shows a suggestion pill above the input box based on conversation context.</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="neural-suggestions"><span class="slider"></span></label>
+        </div>
+        <div class="about-row"><span>Vocabulary</span><span id="neural-vocab" class="mono">—</span></div>
+        <div class="about-row"><span>Learned patterns</span><span id="neural-patterns" class="mono">—</span></div>
+        <div class="about-row"><span>Messages learned from</span><span id="neural-learned" class="mono">—</span></div>
+      </div>
+
+      <!-- MEMORY -->
+      <div class="sm-panel" data-panel="memory">
+        <h2>Memory</h2>
+        <p class="sm-sub">Everything Yasumi has learned about you. Remove anything you'd rather she forgot.</p>
+        <div id="memory-list" class="memory-list"></div>
+        <button id="memory-forget-all" class="btn danger-ghost">Forget everything</button>
+      </div>
+
+      <!-- DATA -->
+      <div class="sm-panel" data-panel="data">
+        <h2>Data</h2>
+        <div class="set-row">
+          <div class="set-info">
+            <div class="set-title">Chat history</div>
+            <div class="set-desc">Every conversation is stored locally in data/sessions. Deleting is permanent.</div>
+          </div>
+          <button id="data-clear-history" class="btn danger-ghost">Clear all</button>
+        </div>
+      </div>
+
+      <!-- DEPENDENCIES -->
+      <div class="sm-panel" data-panel="deps">
+        <h2>Dependencies</h2>
+        <p class="sm-sub">Yasumi runs on Homebrew and Yasumi Core and repairs this chain at every launch.</p>
+        <div id="deps-list"></div>
+        <button id="deps-recheck" class="btn ghost">Re-check</button>
+      </div>
+
+      <!-- PERMISSIONS -->
+      <div class="sm-panel" data-panel="permissions">
+        <h2>Permissions</h2>
+        <p class="sm-sub">macOS requires a human click on each system dialog —
+          Yasumi can't bypass that, but Grant All fires every prompt at once
+          instead of making you hunt through Settings.</p>
+        <div id="perm-list" class="perm-list"></div>
+        <button id="perm-grant" class="btn accent">Grant all permissions</button>
+        <div id="perm-note" class="hint"></div>
+      </div>
+
+      <!-- ABOUT -->
+      <div class="sm-panel" data-panel="about">
+        <h2>About</h2>
+        <div class="about-row"><span>Name</span><span id="about-name" class="mono">Yasumi</span></div>
+        <div class="about-row"><span>Version</span><span id="about-version" class="mono">—</span></div>
+        <div class="about-row"><span>Engine</span><span id="about-model" class="mono">—</span></div>
+        <div class="about-row"><span>Status</span><span id="about-status" class="mono">—</span></div>
+        <div class="hint">The core lives in core/yasumi.py — edit it to reshape Yasumi.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<!-- shell-command Allow/Deny gate (zero-trust) -->
+<div id="perm-modal">
+  <div class="perm-dialog" role="alertdialog" aria-modal="true" aria-label="Permission request">
+    <div class="perm-head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <span id="perm-title">Run this command?</span>
+    </div>
+    <p id="perm-sub" class="perm-sub">Yasumi wants to run a shell command on your Mac. Review it and choose.</p>
+    <pre id="perm-command" class="perm-command"></pre>
+    <div class="perm-actions">
+      <button id="perm-deny" class="btn ghost">Deny</button>
+      <button id="perm-allow" class="btn accent">Allow</button>
+    </div>
+  </div>
+</div>
+
+
+<div id="react-visuals-root"></div>
+
+<script src="/static/game.js"></script>
+<script src="/static/app.js"></script>
+<script type="text/babel" src="/static/visuals.jsx"></script>
+</body>
+</html>

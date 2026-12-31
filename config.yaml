@@ -1,0 +1,57 @@
+assistant:
+  name: Yasumi
+  tagline: ''
+engine:
+  provider: ollama
+  base_url: http://127.0.0.1:11434
+  model: qwen2.5:7b
+  embed_model: nomic-embed-text
+  temperature: 1.5
+  tool_temperature: 0.1
+  max_context_messages: 24
+  max_tool_rounds: 16
+  keep_alive: 30m
+device:
+  profile: corsa
+fast_engine:
+  model: qwen2.5:7b
+  temperature: 0.9
+vision_engine:
+  model: llava
+  temperature: 0.1
+server:
+  host: 127.0.0.1
+  port: 8842
+dependencies:
+  auto_install: true
+  auto_start_engine: true
+  auto_pull_models: true
+capabilities:
+  computer_control: true
+  web_access: true
+  learning: true
+  shell_commands: false
+neural:
+  power: max
+  predict_while_typing: false
+  show_suggestions: false
+trade:
+  default_symbols:
+  - AAPL
+  - MSFT
+  - NVDA
+  - TSLA
+  - GOOGL
+  - AMZN
+  - META
+  - BTC-USD
+  forecast_days: 5
+  history_period: 6mo
+news:
+  refresh_minutes: 15
+  per_source_limit: 12
+ui:
+  accent: '#7c9cff'
+  stats_poll_seconds: 2
+  show_stats: false
+  darker_lite: false
