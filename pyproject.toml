@@ -74,7 +74,7 @@ packaging = [
 dev = [
     "playwright>=1.45",
     "pytest>=8.0",
-    "ruff>=0.6",
+    "ruff>=0.17.8",
 ]
 
 [project.scripts]
