@@ -64,7 +64,7 @@ symbolic = [
 ]
 native-ai = [
     "huggingface-hub>=0.23",
-    "lancedb>=0.8",
+    "lancedb>=0.41.0",
     "llama-cpp-python>=0.2.80",
     "onnxruntime>=1.18",
 ]
