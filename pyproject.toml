@@ -60,7 +60,7 @@ dependencies = [
 symbolic = [
     "numpy>=1.26",
     "pandas>=2.1",
-    "sympy>=1.12",
+    "sympy>=1.14.0",
 ]
 native-ai = [
     "huggingface-hub>=0.23",
